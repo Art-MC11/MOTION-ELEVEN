@@ -40,7 +40,7 @@ const state = {
   filter: "actifs" as string,
   query: "",
   selected: new Set<string>(),
-  search: { results: [] as Prospect[], page: 1, pageToken: "" as string | undefined, params: null as URLSearchParams | null, hasMore: false },
+  search: { results: [] as Prospect[], page: 1, pageToken: "" as string | undefined, params: null as URLSearchParams | null, hasMore: false, notice: undefined as string | undefined },
   pick: new Set<string>(),
 };
 
@@ -179,9 +179,10 @@ async function runSearch(reset: boolean) {
       activity: $<HTMLSelectElement>("#s-activity").value,
       city: $<HTMLInputElement>("#s-city").value.trim(),
       radius: $<HTMLSelectElement>("#s-radius").value,
+      nosite: $<HTMLInputElement>("#s-nosite").checked ? "1" : "0",
     });
     if (!p.get("city")) { toast("Indiquez une ville ou un code postal", "err"); return; }
-    state.search = { results: [], page: 1, pageToken: undefined, params: p, hasMore: false };
+    state.search = { results: [], page: 1, pageToken: undefined, params: p, hasMore: false, notice: undefined };
     state.pick.clear();
     out.innerHTML = `<p class="muted">Recherche en cours… OpenStreetMap peut prendre jusqu'à 20 secondes.</p>`;
   }
@@ -191,6 +192,8 @@ async function runSearch(reset: boolean) {
   btn.disabled = true;
   try {
     const r = await api(`search?${p}`);
+    if (r.fallback) state.search.params!.set("source", r.fallback);
+    state.search.notice = r.notice;
     state.search.results.push(...r.results);
     state.search.hasMore = r.hasMore;
     state.search.pageToken = r.nextPageToken;
@@ -209,11 +212,12 @@ function renderResults(communeName?: string) {
   const out = $("#results");
   const pickable = list.filter((r) => !r.inCrm);
   const allPicked = pickable.length > 0 && pickable.every((r) => state.pick.has(r.sourceId));
+  const notice = state.search.notice ? `<p class="err">${esc(state.search.notice)}</p>` : "";
   if (!list.length) {
-    out.innerHTML = `<p class="muted">Aucun résultat${onlyNoSite ? " sans site" : ""}. Essayez une autre ville, un rayon plus grand ou une autre source.</p>`;
+    out.innerHTML = `${notice}<p class="muted">Aucun résultat${onlyNoSite ? " sans site" : ""}. Essayez une autre ville, un rayon plus grand ou une autre source.</p>`;
     return;
   }
-  out.innerHTML = `
+  out.innerHTML = `${notice}
     <div class="res-head">
       <p><strong>${list.length}</strong> résultats${communeName ? ` autour de ${esc(communeName)}` : ""}${withoutSite ? ` · ${withoutSite} sans site` : ""}</p>
       ${pickable.length ? `<label class="check"><input type="checkbox" id="pick-all" ${allPicked ? "checked" : ""} /> Tout sélectionner</label>` : ""}

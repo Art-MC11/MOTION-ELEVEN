@@ -82,11 +82,17 @@ export async function searchEntreprises(act: Activity, commune: Commune, page = 
 }
 
 // ---------- OpenStreetMap ----------
-export async function searchOsm(act: Activity, commune: Commune, radiusKm = 5) {
-  const r = Math.round(Math.min(Math.max(radiusKm, 1), 20) * 1000);
-  const parts = act.osm.map((f) => `nwr${f}["name"](around:${r},${commune.lat},${commune.lon});`).join("");
-  const query = `[out:json][timeout:9];(${parts});out center tags 300;`;
-  const data = await overpass(query, radiusKm);
+// Recherche dans un carré autour de la commune (filtre « bbox » d'Overpass, bien plus léger que « around »).
+// Avec noSite, on ne demande que les entreprises sans site : la limite de 300 résultats ne sert qu'aux bons prospects.
+export async function searchOsm(act: Activity, commune: Commune, radiusKm = 5, noSite = false) {
+  const km = Math.min(Math.max(radiusKm, 1), 20);
+  const dLat = km / 111.32;
+  const dLon = km / (111.32 * Math.cos((commune.lat * Math.PI) / 180));
+  const bbox = [commune.lat - dLat, commune.lon - dLon, commune.lat + dLat, commune.lon + dLon].map((n) => n.toFixed(5)).join(",");
+  const siteFilter = noSite ? '[!"website"][!"contact:website"][!"url"]' : "";
+  const parts = act.osm.map((f) => `nwr${f}["name"]${siteFilter};`).join("");
+  const query = `[out:json][timeout:8][bbox:${bbox}];(${parts});out tags 300;`;
+  const data = await overpass(query, km);
   const results: Prospect[] = (data.elements || []).map((el: any) => {
     const t = el.tags || {};
     const website = t.website || t["contact:website"] || t.url || "";
@@ -112,9 +118,12 @@ export async function searchOsm(act: Activity, commune: Commune, radiusKm = 5) {
 }
 
 // Interroge plusieurs serveurs Overpass en parallèle et garde la première réponse valide.
-// Les serveurs renvoient parfois une page d'erreur HTML/XML avec un statut 200 : on la détecte.
+// Les serveurs publics tombent souvent en panne (502, base indisponible) : plus il y en a, plus on a de chances.
+// Ils renvoient parfois une page d'erreur HTML/XML avec un statut 200 : on la détecte.
 const OVERPASS = [
   "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ];
 
@@ -125,7 +134,7 @@ async function overpass(query: string, radiusKm: number): Promise<any> {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded", "User-Agent": UA, Accept: "application/json" },
       body: new URLSearchParams({ data: query }),
-      signal: AbortSignal.timeout(9500),
+      signal: AbortSignal.timeout(9000),
     });
     const text = await res.text();
     if (res.status === 429) throw new Error("trop de recherches");
@@ -141,9 +150,9 @@ async function overpass(query: string, radiusKm: number): Promise<any> {
   try {
     return await Promise.any(OVERPASS.map((ep) => ask(ep).catch((e) => { errors.push((e as Error).name === "TimeoutError" ? "délai dépassé" : (e as Error).message); throw e; })));
   } catch {
-    const tooBig = errors.some((e) => /zone trop grande|délai dépassé/.test(e));
-    if (tooBig && radiusKm > 5) throw new Error(`OpenStreetMap n'a pas pu répondre pour un rayon de ${radiusKm} km : la zone est trop dense. Essayez avec 5 km, ou utilisez l'annuaire officiel.`);
-    throw new Error(`OpenStreetMap ne répond pas pour le moment (${[...new Set(errors)].join(", ")}). Réessayez dans une minute, ou utilisez l'annuaire officiel.`);
+    const tooBig = errors.every((e) => /zone trop grande/.test(e));
+    if (tooBig && radiusKm > 5) throw new Error(`OpenStreetMap n'a pas pu répondre pour un rayon de ${radiusKm} km : la zone est trop dense. Essayez avec 5 km.`);
+    throw new Error(`OpenStreetMap ne répond pas pour le moment (${[...new Set(errors)].join(", ")}).`);
   }
 }
 

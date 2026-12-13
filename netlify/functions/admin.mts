@@ -52,14 +52,25 @@ export default async (req: Request) => {
       if (!commune) return json({ error: "Commune introuvable. Essayez un nom de ville ou un code postal." }, 404);
       const source = url.searchParams.get("source") || "osm";
       const page = Math.max(1, Number(url.searchParams.get("page")) || 1);
-      const r =
-        source === "entreprises" ? await searchEntreprises(act, commune, page)
-        : source === "google" ? await searchGoogle(act, commune, url.searchParams.get("pageToken") || undefined)
-        : await searchOsm(act, commune, Number(url.searchParams.get("radius")) || 5);
+      let notice: string | undefined;
+      let fallback: string | undefined;
+      let r: { results: any[]; total: number; hasMore: boolean; nextPageToken?: string };
+      if (source === "entreprises") r = await searchEntreprises(act, commune, page);
+      else if (source === "google") r = await searchGoogle(act, commune, url.searchParams.get("pageToken") || undefined);
+      else {
+        try {
+          r = await searchOsm(act, commune, Number(url.searchParams.get("radius")) || 5, url.searchParams.get("nosite") === "1");
+        } catch (e) {
+          // OpenStreetMap en panne : on bascule sur l'annuaire officiel plutôt que de ne rien afficher
+          r = await searchEntreprises(act, commune, 1);
+          fallback = "entreprises";
+          notice = `${(e as Error).message} Voici les résultats de l'annuaire officiel à la place (sans info sur le site web).`;
+        }
+      }
       // Signale ceux qui sont déjà dans le CRM
       const contacts = await listContacts();
       const known = new Set(contacts.map((c) => `${c.source}:${c.sourceId}`));
-      return json({ commune, ...r, results: r.results.map((p) => ({ ...p, inCrm: known.has(`${p.source}:${p.sourceId}`) })) });
+      return json({ commune, ...r, notice, fallback, results: r.results.map((p) => ({ ...p, inCrm: known.has(`${p.source}:${p.sourceId}`) })) });
     }
 
     // ---------- Contacts ----------
