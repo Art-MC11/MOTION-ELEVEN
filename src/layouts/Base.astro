@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import LaunchBar from "../components/LaunchBar.astro";
 import Footer from "../components/Footer.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
 import CookieBanner from "../components/CookieBanner.astro";
@@ -94,6 +95,7 @@ const allSchema = [org, ...(breadcrumb ? [breadcrumb] : []), ...schema];
   <body data-ga={site.gaId}>
     <div class="progress" data-progress-bar aria-hidden="true"></div>
     <a class="skip" href="#contenu">Aller au contenu</a>
+    <LaunchBar />
     <Header />
     <main id="contenu">
       {crumbs && (

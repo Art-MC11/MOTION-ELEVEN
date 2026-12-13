@@ -2,6 +2,8 @@
 import Base from "../layouts/Base.astro";
 import "../styles/forms.css";
 import { offers } from "../data/content";
+import { launch, launchOpen, launchPrice } from "../data/launch";
+const open = launchOpen();
 const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + " €";
 ---
 <Base
@@ -15,16 +17,22 @@ const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 0,
         <h1>Commander votre site</h1>
         <p class="lede">Pour une formule standard, vous pouvez commander dès maintenant et régler l'acompte en ligne. Pour un projet particulier, préférez la <a class="link" href="/devis/">demande de devis</a>.</p>
 
-        <form class="fm co__form" data-checkout>
+        {open && (
+          <p class="co__launch" data-launch-note hidden>
+            <strong>Offre de lancement appliquée</strong> : −50 % sur la création, et {launch.bonus.name.toLowerCase()} offerte. Plus que {launch.spotsLeft} place{launch.spotsLeft > 1 ? "s" : ""} sur {launch.totalSpots}. <a class="link" href="/offre-lancement/">Voir les conditions</a>
+          </p>
+        )}
+        <form class="fm co__form" data-checkout data-launch-open={open ? "1" : "0"}>
+          <input type="hidden" name="launch" value="non" />
           <fieldset>
             <legend>Formule</legend>
             <div class="co__plans">
               {offers.map((o, i) => (
                 <label class="co__plan">
-                  <input type="radio" name="offer" value={o.key} required checked={i === 1} data-setup={o.setup} data-monthly={o.monthly} data-name={o.name} />
+                  <input type="radio" name="offer" value={o.key} required checked={i === 1} data-setup={o.setup} data-launch-setup={launchPrice(o.key, o.setup)} data-monthly={o.monthly} data-name={o.name} />
                   <span>
                     <strong>{o.name}</strong>
-                    <em>{eur(o.setup)} HT puis {o.monthly} € HT / mois</em>
+                    <em data-plan-price data-normal={`${eur(o.setup)} HT puis ${o.monthly} € HT / mois`} data-launch={`${eur(launchPrice(o.key, o.setup))} HT au lieu de ${eur(o.setup)}, puis ${o.monthly} € HT / mois`}>{eur(o.setup)} HT puis {o.monthly} € HT / mois</em>
                   </span>
                 </label>
               ))}
@@ -86,6 +94,13 @@ const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 0,
     const r = form.querySelector<HTMLInputElement>(`input[name=offer][value="${CSS.escape(pre)}"]`);
     if (r) r.checked = true;
   }
+  const isLaunch = params.get("offre") === "lancement" && form.dataset.launchOpen === "1";
+  if (isLaunch) {
+    form.querySelector<HTMLInputElement>("input[name=launch]")!.value = "oui";
+    const note = document.querySelector<HTMLElement>("[data-launch-note]");
+    if (note) note.hidden = false;
+    form.querySelectorAll<HTMLElement>("[data-plan-price]").forEach((el) => { el.textContent = el.dataset.launch!; });
+  }
   if (params.get("annule")) {
     const box = form.querySelector<HTMLElement>("[data-form-error]")!;
     box.textContent = "Le paiement a été annulé. Aucun montant n'a été débité. Vous pouvez réessayer quand vous le souhaitez.";
@@ -95,9 +110,9 @@ const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 0,
   function update() {
     const r = form.querySelector<HTMLInputElement>("input[name=offer]:checked");
     if (!r) return;
-    const setup = Number(r.dataset.setup), monthly = Number(r.dataset.monthly);
+    const setup = Number(isLaunch ? r.dataset.launchSetup : r.dataset.setup), monthly = Number(r.dataset.monthly);
     const deposit = Math.round(setup * 50) / 100;
-    set("[data-s-name]", r.dataset.name!);
+    set("[data-s-name]", r.dataset.name! + (isLaunch ? " · offre de lancement" : ""));
     set("[data-s-setup]", fmt(setup) + " HT");
     set("[data-s-deposit]", fmt(deposit) + " HT");
     set("[data-s-rest]", fmt(setup - deposit) + " HT");
@@ -131,7 +146,7 @@ const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 0,
     } catch (ex) {
       btn.disabled = false;
       btn.textContent = label;
-      err.innerHTML = `${(ex as Error).message} Vous pouvez <a href="/devis/?formule=${encodeURIComponent(String(data.offer))}">envoyer une demande de devis</a> : nous vous transmettrons un lien de paiement.`;
+      err.innerHTML = `${(ex as Error).message} Vous pouvez <a href="/devis/?formule=${encodeURIComponent(String(data.offer))}${isLaunch ? "&offre=lancement" : ""}">envoyer une demande de devis</a> : nous vous transmettrons un lien de paiement.`;
       err.hidden = false;
       err.focus();
     }
@@ -155,6 +170,8 @@ const eur = (n: number) => n.toLocaleString("fr-FR", { minimumFractionDigits: 0,
   .co__line { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--t-sm); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
   .co__line--total { font-size: var(--t-base); color: var(--ink); }
   .co__line--total strong { color: var(--cobalt); }
+  .co__launch { margin: -1rem 0 2rem; padding: 1rem 1.2rem; border: 1.5px solid var(--cobalt); border-radius: 14px; background: var(--cobalt-tint); font-size: var(--t-sm); line-height: 1.5; }
+  .co__launch strong { color: var(--cobalt); }
   .co__fine { font-size: var(--t-xs); color: var(--ink-soft); margin: 0.25rem 0 0; }
   @media (max-width: 960px) { .co__grid { grid-template-columns: 1fr; } .co__sum { position: static; order: -1; } }
 </style>

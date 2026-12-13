@@ -6,6 +6,7 @@ import Faq from "../components/Faq.astro";
 import CtaFinal from "../components/CtaFinal.astro";
 import { offers, options, subscriptionTerms, faq } from "../data/content";
 import { site } from "../data/site";
+import { launch, launchOpen } from "../data/launch";
 
 const offerSchema = offers.map((o) => ({
   "@context": "https://schema.org",
@@ -40,6 +41,12 @@ const faqSchema = {
 
   <section class="section section--chalk">
     <div class="wrap">
+      {launchOpen() && (
+        <a class="tf__launch" href="/offre-lancement/" data-track="cta_click" data-label="tarifs_lancement">
+          <span><strong>Offre de lancement</strong> −50 % sur la création et {launch.bonus.name.toLowerCase()} offerte, pour nos {launch.totalSpots} premiers clients. Plus que {launch.spotsLeft} place{launch.spotsLeft > 1 ? "s" : ""}.</span>
+          <span class="tf__launch-go">Voir l'offre →</span>
+        </a>
+      )}
       <Offers detailed />
       <p class="tf__pay">Paiement de la création : 50 % à la commande, 50 % à la mise en ligne. Vous pouvez commander une formule et régler l'acompte en ligne, ou demander un devis pour l'adapter à votre projet.</p>
     </div>
@@ -101,6 +108,9 @@ const faqSchema = {
 </Base>
 
 <style>
+  .tf__launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: 1.5rem; padding: 1.1rem 1.4rem; border: 1.5px solid var(--cobalt); border-radius: var(--r-frame); background: var(--cobalt-tint); text-decoration: none; color: var(--ink); }
+  .tf__launch strong { color: var(--cobalt); text-transform: uppercase; margin-right: 0.35rem; }
+  .tf__launch-go { font-weight: 700; color: var(--cobalt); white-space: nowrap; }
   .tf__pay { margin-top: 1.5rem; font-size: var(--t-sm); color: var(--ink-soft); max-width: 80ch; }
   .tf__terms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); }
   .tf__terms h3 { padding-bottom: 1rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--cobalt); }

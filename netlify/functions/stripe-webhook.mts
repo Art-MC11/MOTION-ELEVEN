@@ -1,5 +1,5 @@
 import type { Config } from "@netlify/functions";
-import { OFFERS, type OfferKey, env, json, sendEmail, notifyTo, leadEmailHtml } from "../lib/shared.mts";
+import { OFFERS, type OfferKey, env, json, sendEmail, notifyTo, leadEmailHtml, launch } from "../lib/shared.mts";
 import { createContact, getContact, saveContact, now } from "../lib/crm.mts";
 
 // Webhook Stripe : enregistre chaque acompte payé dans le CRM et prévient par e-mail.
@@ -37,6 +37,9 @@ export default async (req: Request) => {
   if (s.payment_status !== "paid") return json({ received: true });
   const key = (s.metadata?.offer || "") as OfferKey;
   const offer = OFFERS[key];
+  const isLaunch = s.metadata?.launch === "oui";
+  const setup = offer ? (isLaunch ? launch.prices[key] ?? offer.setup : offer.setup) : undefined;
+  const offerLabel = (offer?.name ?? key) + (isLaunch ? " (offre de lancement)" : "");
   const lead = {
     type: "commande",
     status: "gagne",
@@ -62,8 +65,8 @@ export default async (req: Request) => {
         source: "stripe",
         sourceId: s.id,
         status: "client",
-        formule: offer?.name ?? key,
-        value: offer?.setup,
+        formule: offerLabel,
+        value: setup,
         monthly: offer?.monthly,
       },
       `Commande en ligne : ${lead.message}`
@@ -71,8 +74,8 @@ export default async (req: Request) => {
     const c = await getContact(r.contact.id);
     if (c && r.duplicate && !c.history.some((h) => h.text.includes(s.id))) {
       c.status = "client";
-      c.formule = offer?.name ?? key;
-      c.value = offer?.setup;
+      c.formule = offerLabel;
+      c.value = setup;
       c.monthly = offer?.monthly;
       c.history.unshift({ at: now(), type: "paiement", text: `${lead.message} (session ${s.id})` });
       await saveContact(c);
@@ -83,13 +86,13 @@ export default async (req: Request) => {
   await sendEmail({
     to: notifyTo(),
     replyTo: lead.email || undefined,
-    subject: `Acompte payé — formule ${offer?.name ?? key} — ${lead.company || lead.name}`,
+    subject: `Acompte payé — formule ${offerLabel} — ${lead.company || lead.name}`,
     html: leadEmailHtml("Nouvelle commande payée", [
       ["Client", lead.name],
       ["Entreprise", lead.company],
       ["E-mail", lead.email],
       ["Téléphone", lead.phone],
-      ["Formule", offer?.name ?? key],
+      ["Formule", offerLabel],
       ["Montant", lead.message],
       ["Session Stripe", s.id],
     ]),

@@ -1,0 +1,29 @@
+---
+// Bandeau de l'offre de lancement, en haut de toutes les pages tant qu'il reste des places.
+import { launch, launchOpen } from "../data/launch";
+const path = Astro.url.pathname;
+const hidden = !launchOpen() || path.startsWith("/offre-lancement") || path.startsWith("/commander") || path.startsWith("/admin");
+---
+{!hidden && (
+  <a class="lb" href="/offre-lancement/" data-track="cta_click" data-label="bandeau_lancement">
+    <span class="lb__dot" aria-hidden="true"></span>
+    <span class="lb__txt"><strong>Offre de lancement</strong> −50&nbsp;% sur la création de votre site · plus que {launch.spotsLeft}&nbsp;place{launch.spotsLeft > 1 ? "s" : ""}</span>
+    <span class="lb__go" aria-hidden="true">→</span>
+  </a>
+)}
+
+<style>
+  .lb {
+    display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+    min-height: 40px; padding: 0.45rem var(--gutter);
+    background: var(--cobalt); color: var(--on-accent); text-decoration: none;
+    font-size: var(--t-xs); font-weight: 600; line-height: 1.3; text-align: center;
+  }
+  .lb strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; margin-right: 0.35rem; }
+  .lb__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--on-accent); animation: lb-pulse 1.8s var(--ease) infinite; }
+  .lb__go { transition: transform 0.2s var(--ease); }
+  .lb:hover .lb__go { transform: translateX(4px); }
+  .lb:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+  @keyframes lb-pulse { 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .lb__dot { animation: none; } }
+</style>

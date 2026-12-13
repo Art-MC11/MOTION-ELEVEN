@@ -22,6 +22,7 @@ export const OFFERS = {
   ecommerce: { name: "E-commerce", setup: 1490, monthly: 79 },
 } as const;
 export type OfferKey = keyof typeof OFFERS;
+export { launch, launchOpen, launchPrice } from "../../src/data/launch.ts";
 
 export const siteUrl = () => env("URL") || "https://motion-eleven.fr";
 

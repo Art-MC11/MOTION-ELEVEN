@@ -116,11 +116,15 @@ function check(name: string, value?: string) {
 check("project_type", (projet && projetLabels[projet]) || (formule ? formuleProjet[formule] : undefined));
 check("sector", (secteur && secteurLabels[secteur]) || (projet ? secteurLabels[projet] : undefined));
 const formuleField = document.querySelector<HTMLInputElement>("[data-lead-form] input[name=formule]");
-if (formuleField && formule) formuleField.value = formule;
+const offreLancement = params.get("offre") === "lancement";
+if (formuleField && formule) formuleField.value = offreLancement ? `${formule}-lancement` : formule;
 const formuleNote = document.querySelector<HTMLElement>("[data-formule-note]");
 if (formuleNote && formule) {
   const names: Record<string, string> = { starter: "Starter", business: "Business", ecommerce: "E-commerce" };
-  if (names[formule]) { formuleNote.textContent = `Formule choisie : ${names[formule]}.`; formuleNote.hidden = false; }
+  if (names[formule]) {
+    formuleNote.textContent = `Formule choisie : ${names[formule]}${offreLancement ? ", offre de lancement (−50 % sur la création)" : ""}.`;
+    formuleNote.hidden = false;
+  }
 }
 
 export {};
