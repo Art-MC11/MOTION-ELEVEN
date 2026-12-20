@@ -1,0 +1,12 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "https://motion-eleven.fr/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" }
+    ] }
+  ]
+}
