@@ -244,6 +244,22 @@ export const models = [
     desktop: "/images/modeles/restaurant-desktop.jpg",
     mobile: "/images/modeles/restaurant-mobile.jpg",
   },
+  {
+    slug: "barbier",
+    name: "Lame & Ligne",
+    niche: "Barbier",
+    secteur: "commerce",
+    summary: "Un site de barbier au style éditorial : prestations avec prix et durées, galerie de coupes, avis Google, accès et horaires, pensé d'abord pour le téléphone.",
+    features: [
+      "Prestations avec prix et durées",
+      "Galerie de coupes façon magazine",
+      "Boutons Appeler et Itinéraire toujours visibles sur mobile",
+      "Réservation en ligne ou WhatsApp en option",
+      "Référencement local : coiffeur, barbier, dégradé dans votre ville",
+    ],
+    desktop: "/images/modeles/barbier-desktop.jpg",
+    mobile: "/images/modeles/barbier-mobile.jpg",
+  },
 ];
 
 // Extraits du showreel (galerie vidéo) — t = début de l'extrait dans le showreel complet, en secondes
