@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /merci/
 Disallow: /api/
+Disallow: /apercu/
 
 Sitemap: https://motion-eleven.fr/sitemap-index.xml
