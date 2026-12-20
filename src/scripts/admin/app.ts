@@ -7,7 +7,7 @@ type Contact = {
   address?: string; postalCode?: string; city?: string; activity?: string; siren?: string; rating?: number; mapsUrl?: string;
   notes?: string; value?: number; monthly?: number; formule?: string; nextActionAt?: string; lead?: Record<string, string>; history: History[];
 };
-type Prospect = Partial<Contact> & { company: string; source: string; sourceId: string; inCrm?: boolean; createdOn?: string; ratingCount?: number };
+type Prospect = Partial<Contact> & { company: string; source: string; sourceId: string; inCrm?: boolean; crmId?: string; createdOn?: string; ratingCount?: number };
 type Template = { id: string; name: string; channel: "email" | "whatsapp"; subject?: string; body: string };
 
 const STATUS: Record<Status, string> = {
@@ -25,6 +25,8 @@ const date = (s?: string) => (s ? new Date(s).toLocaleDateString("fr-FR", { day:
 const dateTime = (s: string) => new Date(s).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const today = () => new Date().toISOString().slice(0, 10);
 const inDays = (n: number) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+const telHref = (p?: string) => `tel:${(p || "").replace(/[^\d+]/g, "")}`;
+const PHONE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>`;
 const waNumber = (p?: string) => {
   const d = (p || "").replace(/[^\d+]/g, "");
   if (!d) return "";
@@ -234,6 +236,7 @@ function renderResults(communeName?: string) {
     c.addEventListener("change", () => { c.checked ? state.pick.add(c.dataset.pick!) : state.pick.delete(c.dataset.pick!); updatePickBar(); })
   );
   $$<HTMLButtonElement>("[data-add]", out).forEach((b) => b.addEventListener("click", () => addProspects([b.dataset.add!])));
+  $$<HTMLAnchorElement>("[data-call-prospect]", out).forEach((a) => a.addEventListener("click", () => callProspect(a.dataset.callProspect!)));
   updatePickBar();
 }
 
@@ -249,14 +252,17 @@ function resultCard(r: Prospect) {
       <span>${esc(r.address || r.city || "")}</span>
       <div class="res__tags">
         ${site}
-        ${r.phone ? `<a class="tag" href="tel:${esc(r.phone.replace(/\s/g, ""))}">${esc(r.phone)}</a>` : `<a class="tag" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Chercher le téléphone</a>`}
+        ${r.phone ? `<span class="tag">${esc(r.phone)}</span>` : `<a class="tag" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Chercher le téléphone</a>`}
         ${r.email ? `<span class="tag">${esc(r.email)}</span>` : ""}
         ${r.rating ? `<span class="tag">${r.rating} ★ (${r.ratingCount || 0})</span>` : ""}
         ${r.createdOn ? `<span class="tag">Créée ${new Date(r.createdOn).getFullYear()}</span>` : ""}
         ${r.name ? `<span class="tag">${esc(r.name)}</span>` : ""}
       </div>
     </div>
-    ${r.inCrm ? `<span class="res__in">Dans le CRM</span>` : `<button class="btn btn--sm" data-add="${esc(r.sourceId)}">Ajouter</button>`}
+    <div class="res__side">
+      ${r.phone ? `<a class="call" href="${esc(telHref(r.phone))}" data-call-prospect="${esc(r.sourceId)}">${PHONE_ICON}Appeler</a>` : ""}
+      ${r.inCrm ? `<span class="res__in">Dans le CRM</span>` : `<button class="btn btn--sm" data-add="${esc(r.sourceId)}">Ajouter</button>`}
+    </div>
   </article>`;
 }
 
@@ -272,7 +278,7 @@ async function addProspects(ids: string[]) {
   if (!items.length) return;
   try {
     const r = await api("contacts", { method: "POST", json: { items } });
-    items.forEach((i) => { i.inCrm = true; state.pick.delete(i.sourceId); });
+    items.forEach((i) => { i.inCrm = true; i.crmId = r.ids?.[i.sourceId]; state.pick.delete(i.sourceId); });
     renderResults();
     toast(`${r.created.length} ajouté${r.created.length > 1 ? "s" : ""} au CRM${r.duplicates ? ` · ${r.duplicates} déjà présent${r.duplicates > 1 ? "s" : ""}` : ""}`);
   } catch (e) {
@@ -292,6 +298,7 @@ async function loadContacts() {
 }
 const FILTERS: [string, string, (c: Contact) => boolean][] = [
   ["actifs", "En cours", (c) => !["client", "perdu", "ne_plus_contacter"].includes(c.status)],
+  ["appeler", "À appeler", (c) => Boolean(c.phone) && c.hasWebsite !== true && !c.website && c.status === "prospect"],
   ["relance", "À relancer", (c) => Boolean(c.nextActionAt && c.nextActionAt <= today()) && !["client", "perdu", "ne_plus_contacter"].includes(c.status)],
   ...(Object.keys(STATUS) as Status[]).map((s) => [s, STATUS[s], (c: Contact) => c.status === s] as [string, string, (c: Contact) => boolean]),
   ["tous", "Tous", () => true],
@@ -317,6 +324,7 @@ function renderContacts() {
           <span class="crow__meta">${c.email ? "✉︎ " : ""}${c.phone ? "☏ " : ""}${c.hasWebsite === false ? "Sans site · " : ""}${c.nextActionAt ? `Relance ${date(c.nextActionAt)}` : `Ajouté ${date(c.createdAt)}`}</span>
         </button>
         <em class="pill pill--${c.status}">${STATUS[c.status]}</em>
+        ${c.phone && c.status !== "ne_plus_contacter" ? `<a class="call call--round" href="${esc(telHref(c.phone))}" data-call="${c.id}" aria-label="Appeler ${esc(c.company)}">${PHONE_ICON}</a>` : `<span class="call-ph" aria-hidden="true"></span>`}
       </div>`).join("")
     : `<p class="muted">Aucun contact ici. <a href="#" data-go="prospecter">Trouver des prospects</a></p>`;
   updateSelBar();
@@ -344,6 +352,12 @@ $("#export").addEventListener("click", () => (location.href = "/api/admin/export
 document.addEventListener("click", (e) => {
   const o = (e.target as HTMLElement).closest<HTMLElement>("[data-open]");
   if (o) openContact(o.dataset.open!);
+  // Bouton Appeler (liste des contacts et fiche) : le lien tel: ouvre l'appel, on note l'appel et on propose le résultat
+  const call = (e.target as HTMLElement).closest<HTMLElement>("[data-call]");
+  if (call) {
+    const c = state.contacts.find((x) => x.id === call.dataset.call);
+    startCall(call.dataset.call!, c?.company || call.dataset.company || "", c?.phone || call.dataset.phone || "");
+  }
 });
 
 // Fiche contact
@@ -368,7 +382,7 @@ async function openContact(id: string | null) {
       <button class="x" data-close aria-label="Fermer">✕</button>
     </header>
     ${id ? `<div class="sh__actions">
-      ${c.phone ? `<a class="act" href="tel:${esc(c.phone.replace(/\s/g, ""))}" data-log="appel">Appeler</a>` : ""}
+      ${c.phone ? `<a class="act act--call" href="${esc(telHref(c.phone))}" data-call="${c.id}" data-company="${esc(c.company)}" data-phone="${esc(c.phone)}">${PHONE_ICON}Appeler</a>` : ""}
       ${wa ? `<button class="act" data-compose="whatsapp">WhatsApp</button>` : ""}
       ${c.email ? `<button class="act" data-compose="email">E-mail</button>` : ""}
       ${c.website ? `<a class="act" href="${esc(c.website)}" target="_blank" rel="noopener">Site</a>` : ""}
@@ -440,15 +454,89 @@ async function openContact(id: string | null) {
     refreshCurrent();
   });
   $$("[data-compose]", $("#sheet-body")).forEach((b) => b.addEventListener("click", () => compose(c, b.dataset.compose as "email" | "whatsapp")));
-  $$<HTMLAnchorElement>("[data-log=appel]", $("#sheet-body")).forEach((a) =>
-    a.addEventListener("click", () => api(`contacts/${id}/log`, { method: "POST", json: { type: "appel", text: "Appel passé" } }).catch(() => {}))
-  );
 }
 document.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("[data-close]")) sheet.close(); });
 function refreshCurrent() {
   const v = location.hash.slice(1);
   if (v === "contacts") loadContacts();
   if (v === "accueil" || !v) loadOverview();
+}
+
+// ---------------- Appels ----------------
+// Appeler depuis les résultats de recherche : le prospect est ajouté au CRM au passage
+async function callProspect(sourceId: string) {
+  const r = state.search.results.find((x) => x.sourceId === sourceId);
+  if (!r) return;
+  let id = r.crmId;
+  if (!id) {
+    try {
+      const res = await api("contacts", { method: "POST", json: { items: [r] } });
+      id = res.ids?.[sourceId] || res.created[0]?.id;
+      r.inCrm = true;
+      r.crmId = id;
+      state.pick.delete(sourceId);
+      renderResults();
+    } catch (e) { toast((e as Error).message, "err"); return; }
+  }
+  if (id) startCall(id, r.company, r.phone || "");
+}
+
+const callBox = $<HTMLDialogElement>("#call");
+let callTimer: ReturnType<typeof setTimeout> | undefined;
+function startCall(id: string, company: string, phone: string) {
+  api(`contacts/${id}/log`, { method: "POST", json: { type: "appel", text: "Appel passé" } }).catch(() => {});
+  clearTimeout(callTimer);
+  // On laisse le téléphone ouvrir l'appel, puis le panneau « Résultat de l'appel » attend votre retour
+  callTimer = setTimeout(() => showCallOutcome(id, company, phone), 900);
+}
+
+function showCallOutcome(id: string, company: string, phone: string) {
+  if (sheet.open) sheet.close();
+  $("#call-body").innerHTML = `
+    <header class="sh__head">
+      <div><p class="muted small">Résultat de l'appel</p><h2>${esc(company)}</h2>${phone ? `<p class="muted small">${esc(phone)}</p>` : ""}</div>
+      <button class="x" data-call-close aria-label="Fermer">✕</button>
+    </header>
+    <div class="outs">
+      <button class="out out--good" data-out="interesse">Intéressé<em>relance demain</em></button>
+      <button class="out" data-out="rappel">Rappeler plus tard<em>choisir quand</em></button>
+      <button class="out" data-out="absent">Pas de réponse<em>rappel demain</em></button>
+      <button class="out out--bad" data-out="perdu">Pas intéressé<em>classé perdu</em></button>
+    </div>
+    <div class="when" id="call-when" hidden>
+      <button class="chip" data-when="${inDays(1)}">Demain</button>
+      <button class="chip" data-when="${inDays(3)}">Dans 3 jours</button>
+      <button class="chip" data-when="${inDays(7)}">Dans 1 semaine</button>
+      <button class="chip" data-when="${inDays(30)}">Dans 1 mois</button>
+    </div>
+    <label class="fld"><span>Note (facultatif)</span><textarea id="call-note" rows="2" placeholder="Ex. : gérant absent le matin, intéressé par un site vitrine"></textarea></label>
+    <div class="btns">
+      <button class="btn btn--sm btn--ghost" data-call-open>Ouvrir la fiche</button>
+      <button class="btn btn--sm btn--ghost" ${phone ? "" : "hidden"} data-call-again>Rappeler maintenant</button>
+    </div>`;
+  if (!callBox.open) callBox.showModal();
+
+  const save = async (status: string | undefined, text: string, next: string | null) => {
+    const note = $<HTMLTextAreaElement>("#call-note").value.trim();
+    try {
+      await api(`contacts/${id}/log`, { method: "POST", json: { type: "appel", text: note ? `${text} — ${note}` : text, status, nextActionAt: next } });
+      callBox.close();
+      toast(`${company} : ${text.toLowerCase()}`);
+      refreshCurrent();
+    } catch (e) { toast((e as Error).message, "err"); }
+  };
+  $$<HTMLButtonElement>("[data-out]", callBox).forEach((b) => b.addEventListener("click", () => {
+    const o = b.dataset.out;
+    if (o === "interesse") save("interesse", "Intéressé", inDays(1));
+    if (o === "absent") save(undefined, "Pas de réponse", inDays(1));
+    if (o === "perdu") save("perdu", "Pas intéressé", null);
+    if (o === "rappel") { $("#call-when").hidden = false; b.classList.add("is-on"); }
+  }));
+  $$<HTMLButtonElement>("[data-when]", callBox).forEach((b) => b.addEventListener("click", () =>
+    save(undefined, `À rappeler le ${date(b.dataset.when)}`, b.dataset.when!)));
+  $("[data-call-close]", callBox).addEventListener("click", () => callBox.close());
+  $("[data-call-open]", callBox).addEventListener("click", () => { callBox.close(); openContact(id); });
+  $("[data-call-again]", callBox).addEventListener("click", () => { location.href = telHref(phone); });
 }
 
 // Rédaction d'un message pour un contact

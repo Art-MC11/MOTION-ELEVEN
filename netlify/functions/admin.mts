@@ -69,8 +69,14 @@ export default async (req: Request) => {
       }
       // Signale ceux qui sont déjà dans le CRM
       const contacts = await listContacts();
-      const known = new Set(contacts.map((c) => `${c.source}:${c.sourceId}`));
-      return json({ commune, ...r, notice, fallback, results: r.results.map((p) => ({ ...p, inCrm: known.has(`${p.source}:${p.sourceId}`) })) });
+      const known = new Map(contacts.map((c) => [`${c.source}:${c.sourceId}`, c.id]));
+      return json({
+        commune, ...r, notice, fallback,
+        results: r.results.map((p) => {
+          const crmId = known.get(`${p.source}:${p.sourceId}`);
+          return { ...p, inCrm: Boolean(crmId), crmId };
+        }),
+      });
     }
 
     // ---------- Contacts ----------
@@ -81,6 +87,7 @@ export default async (req: Request) => {
         const b = await body();
         const items: any[] = Array.isArray(b.items) ? b.items.slice(0, 100) : [b];
         const created: Contact[] = [];
+        const ids: Record<string, string> = {};
         let duplicates = 0;
         for (const it of items) {
           const company = clean(it.company, 160);
@@ -107,10 +114,11 @@ export default async (req: Request) => {
             },
             it.source && it.source !== "manuel" ? `Ajouté depuis la prospection (${sourceLabel(it.source)})` : "Contact créé manuellement"
           );
+          if (it.sourceId) ids[String(it.sourceId)] = r.contact.id;
           if (r.duplicate) duplicates++;
           else created.push(r.contact);
         }
-        return json({ created, duplicates });
+        return json({ created, duplicates, ids });
       }
 
       const contact = id ? await getContact(id) : null;
@@ -147,7 +155,13 @@ export default async (req: Request) => {
         if (!text) return json({ error: "Texte vide" }, 422);
         contact.history.unshift({ at: now(), type, text, subject: clean(b.subject, 200) || undefined });
         if (["whatsapp", "sms", "email", "appel"].includes(type) && contact.status === "prospect") contact.status = "contacte";
+        // Résultat d'un appel : le statut peut changer en même temps que la note
+        if (typeof b.status === "string" && b.status !== contact.status && STATUSES.includes(b.status as Status)) {
+          contact.history.unshift({ at: now(), type: "statut", text: `Statut : ${statusLabel(contact.status)} → ${statusLabel(b.status)}` });
+          contact.status = b.status as Status;
+        }
         if (typeof b.nextActionAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(b.nextActionAt)) contact.nextActionAt = b.nextActionAt;
+        if (b.nextActionAt === null) contact.nextActionAt = undefined;
         await saveContact(contact);
         return json({ contact });
       }
