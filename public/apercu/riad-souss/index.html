@@ -1190,6 +1190,12 @@ body.nav-open .rs-nav{color:var(--rs-brun)}
 @media(min-width:900px){.rs-hero::after{background:linear-gradient(90deg,rgba(48,35,29,.82) 0%,rgba(48,35,29,.45) 42%,rgba(48,35,29,0) 70%),linear-gradient(180deg,rgba(48,35,29,.55) 0%,rgba(48,35,29,.05) 30%,rgba(48,35,29,.2) 60%,rgba(48,35,29,.85) 100%)}}
 .cmd-price{font-family:var(--rs-sans)!important;color:var(--rs-sable)!important;font-weight:700!important;font-size:1rem!important}
 
+/* menu mobile : la barre floutée ne doit pas enfermer le menu plein écran */
+body.nav-open .rs-nav,body.nav-open .rs-nav.scrolled{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:transparent!important;box-shadow:none!important}
+@media(max-width:1080px){.rs-links{overflow-y:auto;overscroll-behavior:contain;justify-content:flex-start;padding-top:calc(96px + env(safe-area-inset-top,0px))}.rs-links a{font-size:34px}}
+body.nav-open .rs-mbar{transform:translateY(160%)!important}
+body.nav-open .cb-fab{display:none!important}
+
 .wm{font-family:var(--rs-serif)!important;font-weight:600;letter-spacing:.18em;color:inherit}
 .cmd-logo .wm,.a-sidebar-logo .wm,.acc-hdr .wm,.login-card .wm{color:var(--rs-creme)}
 .rs-motif{position:absolute;inset:0;display:grid;place-items:center;background:#3d2e25;background-image:var(--zellige-light);background-size:60px}
@@ -2914,7 +2920,7 @@ setInterval(async()=>{
   }
 },30000);
 </script>
-<style>@media(max-width:900px){.me-badge{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}}</style>
+<style>@media(max-width:900px){.me-badge{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}}body.nav-open .me-badge{display:none!important}</style>
 <script src="/modeles/protect.js"></script>
 </body>
 </html>
