@@ -77,7 +77,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.88);backdrop-f
 /* Savoir-faire */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .card{background:var(--n2);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 30%}
 .card div{padding:20px 20px 24px}
 .card h3{font-family:var(--fd);font-weight:400;font-size:28px;text-transform:uppercase;margin-bottom:6px}
 .card p{color:#b9b6b1;font-size:15px}
@@ -87,7 +87,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.88);backdrop-f
 .diplome b{display:block;font-family:var(--fd);font-weight:400;font-size:24px;color:var(--blanc);letter-spacing:.02em}
 
 /* Galerie */
-.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:38px}
+.gal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:38px}
 .gal button{border-radius:10px;overflow:hidden;aspect-ratio:4/5}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .gal button:hover img{transform:scale(1.04)}
@@ -306,7 +306,7 @@ footer p{margin-bottom:5px}
     <div class="logo">N<span style="color:var(--sable)">/</span>Z BARBER</div>
     <p>Nathan Zouari · Barbier · 06 61 59 75 54</p>
     <p>Mentions légales : à compléter avec Nathan.</p>
-    <p>Photos : Instagram @n_z_barber (droits à confirmer).</p>
+    <p>Photos : Instagram @n_z_barber (droits et accord des clients à confirmer).</p>
     <p style="margin-top:12px">Aperçu réalisé par <a href="https://motion-eleven.fr/" style="text-decoration:underline">Motion Eleven</a></p>
   </div>
 </footer>
@@ -340,7 +340,7 @@ var SERVICES = [
   {name:"Barbe & contours", desc:"Taille, traits et finitions au rasoir", min:30, price:null},
   {name:"Contours seuls", desc:"Rafraîchir la ligne entre deux coupes", min:15, price:null}
 ];
-var GALLERY = ["coupe-01","coupe-02","coupe-03","coupe-04","coupe-05","coupe-06","coupe-07","coupe-08","coupe-09","coupe-10"];
+var GALLERY = ["coupe-01","coupe-02","coupe-03","coupe-04","coupe-05","coupe-06","coupe-07","coupe-08","coupe-09","coupe-10","coupe-11","coupe-12","coupe-13","coupe-14"];
 /* ============================================================ */
 
 var LS="nzbarber_demo_";
