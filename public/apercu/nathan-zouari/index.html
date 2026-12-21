@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nathan Zouari — Barbier à Neuilly-sur-Seine</title>
+<meta name="description" content="Nathan Zouari, barbier diplômé (BP et CAP Coiffure) chez BLACKBOX Neuilly. Fades, tapers, coupes ciseaux, barbe et contours. Réservation en ligne.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:title" content="Nathan Zouari — Barbier">
+<meta property="og:description" content="Fades, tapers, coupes ciseaux et barbe. BLACKBOX Neuilly.">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%23f2f0ec'%3ENZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/anton@5/files/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/files/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/files/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/manrope@5/files/manrope-latin-700-normal.woff2) format("woff2")}
+:root{
+  --noir:#0d0d0d; --n2:#161616; --n3:#202020; --blanc:#f2f0ec; --gris:#8e8b86; --ligne:rgba(242,240,236,.12);
+  --sable:#d8c19a;
+  --fd:"Anton",Impact,"Arial Narrow",sans-serif; --fb:"Manrope",system-ui,-apple-system,sans-serif;
+  --r:14px; --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--fb);background:var(--noir);color:var(--blanc);line-height:1.6;font-size:16px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.kick{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--sable)}
+h1,h2{font-family:var(--fd);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
+h2{font-size:clamp(40px,9vw,76px);margin:12px 0 18px;text-wrap:balance}
+h3{font-family:var(--fb);font-weight:700;font-size:18px}
+.lead{color:#c9c6c1;font-size:17px;max-width:600px}
+section{padding:84px 0;scroll-margin-top:64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-blanc{background:var(--blanc);color:var(--noir)}
+.btn-blanc:hover{background:#fff}
+.btn-ligne{border:1px solid rgba(242,240,236,.35)}
+.btn-ligne:hover{background:rgba(242,240,236,.07)}
+.btn-noir{background:var(--noir);color:var(--blanc)}
+
+.apercu{background:var(--sable);color:var(--noir);font-size:12.5px;font-weight:700;text-align:center;padding:7px 14px;line-height:1.4}
+.apercu a{text-decoration:underline}
+
+header{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ligne)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--fd);font-size:24px;letter-spacing:.04em;user-select:none;-webkit-user-select:none}
+.logo span{color:var(--sable)}
+.menu{display:flex;gap:28px;font-size:14px;color:#d6d3ce}
+.menu a:hover{color:var(--sable)}
+.nav .btn{height:42px;padding:0 20px;font-size:14px}
+@media(max-width:860px){.menu{display:none}.nav .btn{height:40px;padding:0 18px}}
+
+/* Héro */
+.hero{padding:44px 0 0;overflow:hidden}
+.id{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.id img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--ligne)}
+.id div{font-size:13.5px;color:#c9c6c1;line-height:1.35}
+.id b{color:var(--blanc);font-size:15px}
+.hero h1{font-size:clamp(74px,22vw,200px);line-height:.86;margin-bottom:22px}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--blanc)}
+.hero p{font-size:18px;color:#d6d3ce;max-width:520px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 22px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:600;border:1px solid var(--ligne);border-radius:999px;padding:7px 13px;color:#d6d3ce}
+.strip{display:flex;gap:10px;margin-top:44px;width:max-content;animation:defile 42s linear infinite}
+.strip img{height:300px;width:auto;border-radius:12px;object-fit:cover}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.strip{animation:none}}
+@media(max-width:860px){.strip img{height:220px}.cta .btn{padding:0 18px;font-size:14.5px}.strip{margin-top:34px}}
+
+/* Savoir-faire */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.card{background:var(--n2);border:1px solid var(--ligne);border-radius:var(--r);overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:20px 20px 24px}
+.card h3{font-family:var(--fd);font-weight:400;font-size:28px;text-transform:uppercase;margin-bottom:6px}
+.card p{color:#b9b6b1;font-size:15px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.diplomes{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.diplome{background:var(--n3);border-radius:12px;padding:14px 18px;font-size:14px;color:#c9c6c1}
+.diplome b{display:block;font-family:var(--fd);font-weight:400;font-size:24px;color:var(--blanc);letter-spacing:.02em}
+
+/* Galerie */
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:38px}
+.gal button{border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal button:hover img{transform:scale(1.04)}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,1fr)}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(5,5,5,.95);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-height:84vh;border-radius:10px}
+.lb .x{position:absolute;top:12px;right:14px;width:48px;height:48px;font-size:34px}
+
+/* Réservation */
+.resa{background:var(--n2)}
+.booker{background:var(--blanc);color:var(--noir);border-radius:20px;margin-top:34px;overflow:hidden}
+.steps{display:flex;border-bottom:1px solid #e4e1db}
+.steps div{flex:1;text-align:center;padding:14px 6px;font-size:13px;font-weight:700;color:#a5a19b;border-bottom:3px solid transparent}
+.steps div.on{color:var(--noir);border-color:var(--noir)}
+.steps div.done{color:#6d6a65}
+.pane{display:none;padding:26px 22px 30px}
+.pane.on{display:block}
+.pane h4{font-family:var(--fd);font-weight:400;font-size:30px;text-transform:uppercase;margin-bottom:16px}
+.svcs{display:grid;gap:8px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #dcd8d1;border-radius:12px;padding:14px 16px;text-align:left;width:100%}
+.svc b{display:block;font-size:15.5px}
+.svc small{color:#6d6a65;font-size:13px}
+.svc .p{font-size:13px;font-weight:700;color:#6d6a65;white-space:nowrap}
+.svc.on{border-color:var(--noir);background:var(--noir);color:var(--blanc)}
+.svc.on small,.svc.on .p{color:#c9c6c1}
+.recap{background:#e9e6e0;border-radius:12px;padding:13px 16px;font-size:14.5px;margin-bottom:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 62px;height:76px;border:1px solid #dcd8d1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;color:#6d6a65}
+.day b{font-family:var(--fd);font-weight:400;font-size:24px;color:var(--noir);line-height:1.1}
+.day.on{background:var(--noir);border-color:var(--noir);color:#c9c6c1}
+.day.on b{color:var(--blanc)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.slot{height:46px;border:1px solid #dcd8d1;border-radius:10px;font-weight:700;font-size:14.5px}
+.slot.on{background:var(--noir);color:var(--blanc);border-color:var(--noir)}
+.slot:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+@media(max-width:400px){.slots{grid-template-columns:repeat(3,1fr)}}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#3d3b38}
+input,textarea{width:100%;height:50px;border:1px solid #d3cfc8;border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--noir)}
+textarea{height:84px;padding:12px 14px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--noir)}
+.row{display:flex;gap:10px;margin-top:20px}
+.row .btn{flex:1}
+.btn-retour{border:1px solid #c9c5be;color:var(--noir)}
+.note-demo{font-size:13px;color:#6b4e1f;background:#f3e9d6;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.5}
+.err{display:none;color:#b3261e;font-size:13.5px;margin-top:8px}
+.ok{text-align:center;padding:8px 0}
+.ok .v{width:64px;height:64px;border-radius:50%;background:var(--noir);color:var(--blanc);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px}
+
+/* Infos */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.info{background:var(--n2);border:1px solid var(--ligne);border-radius:var(--r);padding:26px}
+.info h3{font-family:var(--fd);font-weight:400;font-size:30px;text-transform:uppercase;margin-bottom:12px}
+.info p{color:#c9c6c1;font-size:15px;margin-bottom:6px}
+.info a.l{color:var(--sable);font-weight:700}
+.reseaux{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.map{border-radius:var(--r);overflow:hidden;min-height:320px;background:var(--n2)}
+.map iframe{width:100%;height:100%;min-height:320px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--ligne);padding:46px 0 120px;font-size:13.5px;color:var(--gris)}
+footer .logo{display:inline-block;margin-bottom:12px;color:var(--blanc)}
+footer p{margin-bottom:5px}
+
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(13,13,13,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ligne)}
+.mbar .btn{flex:1;height:50px}
+@media(max-width:860px){.mbar{display:flex}}
+
+.admin{position:fixed;inset:0;z-index:100;background:var(--blanc);color:var(--noir);display:none;overflow:auto}
+.admin.open{display:block}
+.admin .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:#fff;border-bottom:1px solid #e4e1db}
+.admin .top b{font-family:var(--fd);font-weight:400;font-size:24px;text-transform:uppercase}
+.admin .body{max-width:780px;margin:0 auto;padding:22px}
+.bk{background:#fff;border:1px solid #e4e1db;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.bk .h{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.bk .s{font-size:12px;padding:3px 10px;border-radius:999px;background:#f3e9d6;color:#6b4e1f;white-space:nowrap}
+.bk .s.c{background:#dcefe3;color:#1f6b3a}.bk .s.r{background:#f6dcdc;color:#9b2a2a}
+.bk p{font-size:14px;color:#55524d;margin-top:4px}
+.bk .a{display:flex;gap:8px;margin-top:12px}
+.bk .a button{height:38px;padding:0 14px;border-radius:999px;border:1px solid #d3cfc8;font-size:13.5px;font-weight:700}
+.bk .a .y{background:var(--noir);color:#fff;border-color:var(--noir)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stats div{background:#fff;border:1px solid #e4e1db;border-radius:12px;padding:12px 16px;font-size:13px;color:#6d6a65}
+.stats b{display:block;font-family:var(--fd);font-weight:400;font-size:28px;color:var(--noir)}
+.login{max-width:360px;margin:60px auto;padding:0 22px}
+</style>
+</head>
+<body>
+
+<div class="apercu">Aperçu · proposition <a href="https://motion-eleven.fr/" target="_blank" rel="noopener">Motion Eleven</a> pour Nathan Zouari — ce n'est pas encore son site officiel.</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo" id="logo">N<span>/</span>Z BARBER</div>
+    <nav class="menu">
+      <a href="#savoir-faire">Savoir-faire</a>
+      <a href="#coupes">Coupes</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a class="btn btn-blanc" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="id">
+      <img src="img/nathan.webp" alt="Nathan Zouari" width="52" height="52">
+      <div><b>Nathan Zouari</b><br>Barbier · BLACKBOX Neuilly</div>
+    </div>
+    <h1>Nathan<span>Zouari</span></h1>
+    <p>Fades, tapers, coupes ciseaux, barbe et contours. Des finitions nettes, pensées pour votre visage et votre style.</p>
+    <div class="cta">
+      <a class="btn btn-blanc" href="#reserver">Prendre rendez-vous</a>
+      <a class="btn btn-ligne" href="tel:+33661597554">06 61 59 75 54</a>
+    </div>
+    <div class="tags"><span class="tag">BP Coiffure</span><span class="tag">CAP Coiffure</span><span class="tag">Neuilly-sur-Seine</span></div>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+</section>
+
+<section id="savoir-faire">
+  <div class="wrap">
+    <div class="kick">Savoir-faire</div>
+    <h2>Le détail fait la coupe</h2>
+    <p class="lead">Un dégradé propre, une ligne de contour nette, une coupe qui tient dans le temps. Nathan prend le temps de comprendre ce que vous voulez avant de commencer.</p>
+    <div class="cards">
+      <div class="card"><img src="img/coupe-02.webp" alt="Dégradé bas réalisé par Nathan" loading="lazy"><div><h3>Fades &amp; tapers</h3><p>Low, mid, high fade, taper et burst fade. Le dégradé est travaillé jusqu'à disparaître dans la peau.</p></div></div>
+      <div class="card"><img src="img/coupe-01.webp" alt="Coupe texturée réalisée par Nathan" loading="lazy"><div><h3>Coupes ciseaux</h3><p>Coupes texturées, longueurs gardées, cheveux épais allégés : la tondeuse n'est pas la seule réponse.</p></div></div>
+      <div class="card"><img src="img/coupe-06.webp" alt="Contours et finitions par Nathan" loading="lazy"><div><h3>Barbe &amp; contours</h3><p>Taille de barbe, traits de contour et finitions au rasoir pour un résultat net jusqu'au prochain rendez-vous.</p></div></div>
+    </div>
+    <div class="diplomes">
+      <div class="diplome"><b>BP Coiffure</b>Brevet professionnel</div>
+      <div class="diplome"><b>CAP Coiffure</b>Certificat d'aptitude</div>
+    </div>
+  </div>
+</section>
+
+<section id="coupes" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick">Réalisations</div>
+    <h2>Ses dernières coupes</h2>
+    <p class="lead">Toutes les photos viennent de son Instagram <a href="https://www.instagram.com/n_z_barber/" target="_blank" rel="noopener" style="color:var(--sable);font-weight:700">@n_z_barber</a>.</p>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="Fermer">&times;</button><img id="lbimg" alt=""></div>
+
+<section class="resa" id="reserver">
+  <div class="wrap">
+    <div class="kick">Réservation</div>
+    <h2>Réserver avec Nathan</h2>
+    <p class="lead">Choisissez la prestation, le jour et l'heure. Nathan confirme votre rendez-vous par SMS.</p>
+    <div class="booker">
+      <div class="steps"><div id="st1" class="on">1. Prestation</div><div id="st2">2. Créneau</div><div id="st3">3. Vos infos</div></div>
+      <div class="pane on" id="p1">
+        <h4>Quelle prestation ?</h4>
+        <div class="svcs" id="svcs"></div>
+        <p class="err" id="err1">Choisissez une prestation.</p>
+        <div class="row"><button class="btn btn-noir" id="go2">Choisir un créneau</button></div>
+      </div>
+      <div class="pane" id="p2">
+        <h4>Quel jour ?</h4>
+        <div class="recap" id="recap2"></div>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+        <p class="err" id="err2">Choisissez un horaire.</p>
+        <div class="row"><button class="btn btn-retour" id="back1">Retour</button><button class="btn btn-noir" id="go3">Continuer</button></div>
+      </div>
+      <div class="pane" id="p3">
+        <h4>Vos coordonnées</h4>
+        <div class="recap" id="recap3"></div>
+        <div class="field"><label for="fName">Prénom et nom</label><input id="fName" autocomplete="name"></div>
+        <div class="field"><label for="fTel">Téléphone</label><input id="fTel" type="tel" inputmode="tel" autocomplete="tel"></div>
+        <div class="field"><label for="fNote">La coupe que vous voulez (facultatif)</label><textarea id="fNote" placeholder="Ex. : taper bas, garder la longueur dessus"></textarea></div>
+        <p class="err" id="err3">Merci d'indiquer votre nom et votre téléphone.</p>
+        <div class="note-demo"><b>Aperçu de démonstration :</b> cette demande n'est pas transmise à Nathan. Pour un vrai rendez-vous, appelez le <a href="tel:+33661597554" style="text-decoration:underline">06 61 59 75 54</a>.</div>
+        <div class="row"><button class="btn btn-retour" id="back2">Retour</button><button class="btn btn-noir" id="send">Envoyer la demande</button></div>
+      </div>
+      <div class="pane" id="p4">
+        <div class="ok">
+          <div class="v">✓</div>
+          <h4>Demande envoyée</h4>
+          <p id="okTxt" style="color:#55524d;max-width:430px;margin:0 auto 10px"></p>
+          <p style="font-size:13px;color:#6b4e1f">Démonstration : en version finale, Nathan reçoit la demande et vous confirme par SMS.</p>
+          <div class="row" style="max-width:320px;margin:18px auto 0"><button class="btn btn-noir" id="again">Nouvelle réservation</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="wrap">
+    <div class="kick">Infos pratiques</div>
+    <h2>Où trouver Nathan</h2>
+    <div class="info-grid">
+      <div class="info">
+        <h3>BLACKBOX Neuilly</h3>
+        <p>105 avenue Charles de Gaulle<br>92200 Neuilly-sur-Seine</p>
+        <p style="margin-top:12px">Salon ouvert tous les jours de 10 h à 21 h. Jours de présence de Nathan à confirmer.</p>
+        <p style="margin-top:12px"><a class="l" href="tel:+33661597554">06 61 59 75 54</a></p>
+        <div class="reseaux">
+          <a class="btn btn-ligne" href="https://www.instagram.com/n_z_barber/" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn btn-ligne" href="https://vm.tiktok.com/ZSKjAo9x/" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Plan d'accès" loading="lazy" src="https://www.google.com/maps?q=105+Avenue+Charles+de+Gaulle,+92200+Neuilly-sur-Seine&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">N<span style="color:var(--sable)">/</span>Z BARBER</div>
+    <p>Nathan Zouari · Barbier · 06 61 59 75 54</p>
+    <p>Mentions légales : à compléter avec Nathan.</p>
+    <p>Photos : Instagram @n_z_barber (droits à confirmer).</p>
+    <p style="margin-top:12px">Aperçu réalisé par <a href="https://motion-eleven.fr/" style="text-decoration:underline">Motion Eleven</a></p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-ligne" href="tel:+33661597554">Appeler</a>
+  <a class="btn btn-blanc" href="#reserver">Réserver</a>
+</div>
+
+<div class="admin" id="admin">
+  <div class="top"><b>Espace Nathan</b><button class="btn btn-noir" style="height:40px;padding:0 18px;font-size:14px" id="adminClose">Fermer</button></div>
+  <div id="adminBody"></div>
+</div>
+
+<script>
+/* ============================================================
+   DONNÉES — à modifier ici
+   price:null = tarif à confirmer ; min = durée indicative
+   ============================================================ */
+var BARBER = {
+  name: "Nathan Zouari",
+  // 0 = dimanche … 6 = samedi ; horaires du salon BLACKBOX Neuilly (jours de Nathan à confirmer)
+  hours: {0:["10:00","21:00"],1:["10:00","21:00"],2:["10:00","21:00"],3:["10:00","21:00"],4:["10:00","21:00"],5:["10:00","21:00"],6:["10:00","21:00"]},
+  closed: ["2026-12-25","2027-01-01"],
+  adminUser: "admin", adminPass: "nathan2026"
+};
+var SERVICES = [
+  {name:"Coupe dégradé", desc:"Fade, taper, burst fade", min:45, price:null},
+  {name:"Coupe ciseaux", desc:"Coupe texturée, longueurs gardées", min:45, price:null},
+  {name:"Coupe + barbe", desc:"Coupe au choix et taille de barbe", min:60, price:null},
+  {name:"Barbe & contours", desc:"Taille, traits et finitions au rasoir", min:30, price:null},
+  {name:"Contours seuls", desc:"Rafraîchir la ligne entre deux coupes", min:15, price:null}
+];
+var GALLERY = ["coupe-01","coupe-02","coupe-03","coupe-04","coupe-05","coupe-06","coupe-07","coupe-08","coupe-09","coupe-10"];
+/* ============================================================ */
+
+var LS="nzbarber_demo_";
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function priceTxt(s){return s.price!=null?s.price+" €":"Tarif à confirmer"}
+function pad(n){return (n<10?"0":"")+n}
+var DN=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"], MO=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+function fmt(d){return DN[d.getDay()]+" "+d.getDate()+" "+MO[d.getMonth()]}
+
+/* Bandeau photos (doublé pour la boucle) */
+var stripHtml=GALLERY.map(function(g){return '<img src="img/'+g+'.webp" alt="" loading="lazy">'}).join("");
+$("strip").innerHTML=stripHtml+stripHtml;
+
+/* Galerie */
+$("gal").innerHTML=GALLERY.map(function(g,i){return '<button data-g="'+g+'" aria-label="Agrandir la coupe '+(i+1)+'"><img src="img/'+g+'.webp" alt="Coupe réalisée par Nathan Zouari" loading="lazy"></button>'}).join("");
+$("gal").querySelectorAll("button").forEach(function(b){b.onclick=function(){$("lbimg").src="img/"+b.dataset.g+".webp";$("lb").classList.add("open")}});
+$("lbx").onclick=$("lb").onclick=function(e){if(e.target.id!=="lbimg")$("lb").classList.remove("open")};
+
+/* Réservation */
+var bk={svc:null,date:null,time:null};
+function renderSvcs(){
+  $("svcs").innerHTML=SERVICES.map(function(s,i){return '<button class="svc'+(bk.svc===i?' on':'')+'" data-i="'+i+'"><span><b>'+esc(s.name)+'</b><small>'+esc(s.desc)+' · env. '+s.min+' min</small></span><span class="p">'+priceTxt(s)+'</span></button>'}).join("");
+  $("svcs").querySelectorAll(".svc").forEach(function(b){b.onclick=function(){bk.svc=+b.dataset.i;$("err1").style.display="none";renderSvcs()}});
+}
+renderSvcs();
+function show(n){[1,2,3,4].forEach(function(k){$("p"+k).classList.toggle("on",k===n)});[1,2,3].forEach(function(k){$("st"+k).className=k===n?"on":(k<n?"done":"")})}
+function seed(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)}
+function toMin(t){var p=t.split(":");return +p[0]*60+ +p[1]}
+function iso(x){return x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate())}
+function days(){
+  var out=[],d=new Date();d.setHours(0,0,0,0);
+  for(var k=0;k<30&&out.length<16;k++){var x=new Date(d);x.setDate(d.getDate()+k);if(BARBER.hours[x.getDay()]&&BARBER.closed.indexOf(iso(x))<0)out.push(x)}
+  if(!bk.date)bk.date=out[0];
+  $("days").innerHTML=out.map(function(x,i){var on=x.toDateString()===bk.date.toDateString();return '<button class="day'+(on?' on':'')+'" data-i="'+i+'">'+DN[x.getDay()].slice(0,3)+'<b>'+x.getDate()+'</b>'+MO[x.getMonth()].replace(".","")+'</button>'}).join("");
+  $("days").querySelectorAll(".day").forEach(function(b){b.onclick=function(){bk.date=out[+b.dataset.i];bk.time=null;days();slots()}});
+}
+function slots(){
+  var h=BARBER.hours[bk.date.getDay()],s=SERVICES[bk.svc],a=toMin(h[0]),z=toMin(h[1]),out=[];
+  var now=new Date(),today=bk.date.toDateString()===now.toDateString(),nm=now.getHours()*60+now.getMinutes()+60;
+  var taken=JSON.parse(localStorage.getItem(LS+"bookings")||"[]").filter(function(b){return b.status!=="refusé"&&b.date===bk.date.toDateString()}).map(function(b){return b.time});
+  for(var m=a;m+s.min<=z;m+=30){var t=pad(Math.floor(m/60))+":"+pad(m%60);var busy=taken.indexOf(t)>-1||seed(bk.date.toDateString()+t)%4===0||(today&&m<nm);
+    out.push('<button class="slot'+(bk.time===t?' on':'')+'" data-t="'+t+'"'+(busy?' disabled':'')+'>'+t.replace(":","h")+'</button>')}
+  $("slots").innerHTML=out.join("")||'<p style="grid-column:1/-1;color:#6d6a65">Plus de créneau ce jour-là.</p>';
+  $("slots").querySelectorAll(".slot").forEach(function(b){b.onclick=function(){bk.time=b.dataset.t;$("err2").style.display="none";slots()}});
+}
+function recap(){var s=SERVICES[bk.svc];return '<b>'+esc(s.name)+'</b> · env. '+s.min+' min · '+priceTxt(s)+(bk.time?'<br>'+fmt(bk.date)+' à '+bk.time.replace(":","h"):'')}
+$("go2").onclick=function(){if(bk.svc==null){$("err1").style.display="block";return}$("recap2").innerHTML=recap();days();slots();show(2)};
+$("back1").onclick=function(){show(1)};
+$("go3").onclick=function(){if(!bk.time){$("err2").style.display="block";return}$("recap3").innerHTML=recap();show(3)};
+$("back2").onclick=function(){show(2)};
+$("send").onclick=function(){
+  var n=$("fName").value.trim(),t=$("fTel").value.trim();
+  if(n.length<2||t.replace(/\D/g,"").length<9){$("err3").style.display="block";return}
+  $("err3").style.display="none";
+  var list=JSON.parse(localStorage.getItem(LS+"bookings")||"[]");
+  list.unshift({id:Date.now(),svc:SERVICES[bk.svc].name,date:bk.date.toDateString(),dateTxt:fmt(bk.date),time:bk.time,name:n,tel:t,note:$("fNote").value.trim(),status:"en attente"});
+  try{localStorage.setItem(LS+"bookings",JSON.stringify(list))}catch(e){}
+  $("okTxt").textContent="Merci "+n.split(" ")[0]+" ! Votre demande pour « "+SERVICES[bk.svc].name+" » le "+fmt(bk.date)+" à "+bk.time.replace(":","h")+" est en attente de confirmation.";
+  show(4);
+};
+$("again").onclick=function(){bk={svc:null,date:null,time:null};["fName","fTel","fNote"].forEach(function(i){$(i).value=""});renderSvcs();show(1)};
+
+/* Espace Nathan : 3 tapes sur le logo */
+var taps=0,tt;
+$("logo").addEventListener("click",function(){taps++;clearTimeout(tt);tt=setTimeout(function(){taps=0},700);if(taps>=3){taps=0;openAdmin()}});
+function openAdmin(){$("admin").classList.add("open");document.body.style.overflow="hidden";sessionStorage.getItem(LS+"auth")?renderAdmin():renderLogin()}
+$("adminClose").onclick=function(){$("admin").classList.remove("open");document.body.style.overflow=""};
+function renderLogin(){
+  $("adminBody").innerHTML='<div class="login"><h4 style="font-family:var(--fd);font-weight:400;font-size:30px;text-transform:uppercase;margin-bottom:14px">Connexion</h4><div class="field"><label for="aU">Identifiant</label><input id="aU" autocomplete="username"></div><div class="field"><label for="aP">Mot de passe</label><input id="aP" type="password" autocomplete="current-password"></div><p class="err" id="aErr">Identifiants incorrects.</p><button class="btn btn-noir" style="width:100%;margin-top:6px" id="aGo">Se connecter</button><p style="font-size:13px;color:#6b4e1f;margin-top:12px">Démo : admin / nathan2026</p></div>';
+  $("aGo").onclick=function(){if($("aU").value.trim()===BARBER.adminUser&&$("aP").value===BARBER.adminPass){sessionStorage.setItem(LS+"auth","1");renderAdmin()}else $("aErr").style.display="block"};
+}
+function renderAdmin(){
+  var list=JSON.parse(localStorage.getItem(LS+"bookings")||"[]"),c=function(s){return list.filter(function(b){return b.status===s}).length};
+  $("adminBody").innerHTML='<div class="body"><div class="stats"><div><b>'+c("en attente")+'</b>En attente</div><div><b>'+c("confirmé")+'</b>Confirmés</div><div><b>'+list.length+'</b>Total</div></div>'+
+  (list.length?list.map(function(b){var cl=b.status==="confirmé"?"c":b.status==="refusé"?"r":"";
+    return '<div class="bk"><div class="h"><span>'+esc(b.dateTxt)+' · '+esc(b.time.replace(":","h"))+'</span><span class="s '+cl+'">'+esc(b.status)+'</span></div><p><b>'+esc(b.svc)+'</b></p><p>'+esc(b.name)+' · <a href="tel:'+esc(b.tel)+'" style="text-decoration:underline">'+esc(b.tel)+'</a></p>'+(b.note?'<p>« '+esc(b.note)+' »</p>':'')+
+    (b.status==="en attente"?'<div class="a"><button class="y" data-id="'+b.id+'" data-s="confirmé">Confirmer</button><button data-id="'+b.id+'" data-s="refusé">Refuser</button></div>':'')+'</div>'}).join(""):'<p style="color:#6d6a65">Aucune demande pour l\'instant. Faites une réservation test sur le site pour la voir ici.</p>')+'</div>';
+  $("adminBody").querySelectorAll(".a button").forEach(function(x){x.onclick=function(){list.forEach(function(b){if(String(b.id)===x.dataset.id)b.status=x.dataset.s});localStorage.setItem(LS+"bookings",JSON.stringify(list));renderAdmin()}});
+}
+</script>
+</body>
+</html>
